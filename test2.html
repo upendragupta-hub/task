@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development — SEO + Process</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --navy: #0B1B4A;
+      --navy-soft: #122258;
+      --card-bg: #F5F6F3;
+      --text-navy: #12294F;
+      --text-muted: #B9C2DE;
+      --green-1: #2E9E4F;
+      --green-2: #57C77A;
+      --green-3: #1F6E38;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: #fff;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #0B1B4A;
+    }
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .72;
+      filter: brightness(.58);
+    }
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,27,74,.25) 0%, rgba(11,27,74,.65) 100%);
+      pointer-events: none;
+    }
+
+    /* ---------- nav ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245,246,243,.97);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .navbar a {
+      position: relative;
+      display: inline-block;
+      padding: 18px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-navy);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .2s ease;
+    }
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 16px; right: 16px; bottom: 10px;
+      height: 2px;
+      background: var(--green-1);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .navbar a:hover { color: var(--green-3); }
+    .navbar a:hover::after { transform: scaleX(1); }
+
+    /* ---------- banner (NO horizontal lines) ---------- */
+    .top-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      cursor: pointer;
+      height: 520px;
+      margin: 0 auto 32px;
+      max-width: 1200px;
+      width: min(100%, calc(100% - 48px));
+      background: #0a1628;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .top-banner .banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+      z-index: 1;
+    }
+    .top-banner:hover .banner-bg { transform: scale(1.06); }
+    .top-banner .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11,27,74,0.85) 0%, rgba(11,27,74,0.40) 40%, rgba(87,199,122,0.15) 70%, rgba(11,27,74,0.60) 100%);
+      z-index: 2;
+      mix-blend-mode: multiply;
+    }
+    .top-banner .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .top-banner .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(87,199,122,0.15);
+      animation: particleFloat 15s ease-in-out infinite;
+    }
+    .top-banner .particle:nth-child(1) { width: 60px; height: 60px; top: 15%; left: 8%; animation-delay: 0s; }
+    .top-banner .particle:nth-child(2) { width: 40px; height: 40px; top: 60%; right: 12%; animation-delay: 3s; }
+    .top-banner .particle:nth-child(3) { width: 80px; height: 80px; bottom: 10%; left: 30%; animation-delay: 6s; }
+    .top-banner .particle:nth-child(4) { width: 30px; height: 30px; top: 30%; right: 30%; animation-delay: 2s; }
+    .top-banner .particle:nth-child(5) { width: 50px; height: 50px; top: 70%; left: 60%; animation-delay: 4s; }
+    @keyframes particleFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      25% { transform: translate(30px, -40px) scale(1.3); opacity: 0.6; }
+      50% { transform: translate(-20px, -80px) scale(0.8); opacity: 0.4; }
+      75% { transform: translate(40px, -20px) scale(1.1); opacity: 0.7; }
+    }
+    .top-banner .banner-content {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 70px;
+      max-width: 650px;
+    }
+    .top-banner .banner-content .badge {
+      display: inline-block;
+      background: rgba(87,199,122,0.15);
+      border: 1px solid rgba(87,199,122,0.2);
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #57C77A;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      width: fit-content;
+      backdrop-filter: blur(4px);
+    }
+    .top-banner .banner-content h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 43px;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .top-banner .banner-content h1 span {
+      color: #57C77A;
+      position: relative;
+    }
+    .top-banner .banner-content h1 span::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #57C77A, transparent);
+      border-radius: 4px;
+      opacity: 0.5;
+    }
+    .top-banner .banner-content p {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 28px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .top-banner .banner-content .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .top-banner .banner-content .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #57C77A;
+      color: #0B1B4A;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 12px 28px rgba(87,199,122,0.35), 0 4px 10px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    .top-banner .banner-content .btn-primary:hover {
+      background: #6ddb8a;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(87,199,122,0.45), 0 6px 14px rgba(0,0,0,0.3);
+    }
+    .top-banner .banner-content .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .top-banner .banner-content .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-3px);
+      border-color: rgba(87,199,122,0.5);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.4);
+    }
+    .top-banner img.banner-slide { display: none; }
+
+    @media (max-width: 900px) {
+      .top-banner { height: 420px; }
+      .top-banner .banner-content { padding: 40px 40px; max-width: 100%; }
+      .top-banner .banner-content h1 { font-size: 34px; }
+    }
+    @media (max-width: 560px) {
+      .top-banner { height: 380px; border-radius: 16px; }
+      .top-banner .banner-content { padding: 28px 24px; }
+      .top-banner .banner-content h1 { font-size: 26px; }
+      .top-banner .banner-content p { font-size: 14px; }
+      .top-banner .banner-content .btn-primary,
+      .top-banner .banner-content .btn-secondary { padding: 10px 20px; font-size: 12px; }
+    }
+
+    /* ---------- shared ---------- */
+    .section { position: relative; padding: 100px 0; overflow: hidden; scroll-margin-top: 120px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--green-2); font-weight: 700; font-size: 13px;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--green-2); display: inline-block; }
+    h2.title {
+      font-family: 'Poppins', sans-serif; font-weight: 700; color: #FFFFFF;
+      font-size: 40px; line-height: 1.2; max-width: 680px; margin-bottom: 18px;
+    }
+    h2.title span { color: var(--green-2); }
+    .subtext { color: var(--text-muted); max-width: 640px; font-size: 15.5px; line-height: 1.8; margin-bottom: 56px; }
+    .head-block { margin-bottom: 56px; }
+
+    /* ========== WEBSITES - CARDS ALWAYS VISIBLE ========== */
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+      perspective: 1000px;
+    }
+    .build-card {
+      background: var(--navy-soft);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      opacity: 1 !important;
+      transition: transform .6s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .3s ease;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+    .build-card:hover {
+      transform: translateY(-12px) rotateX(8deg) rotateY(-8deg) rotateZ(2deg) !important;
+      border-color: var(--green-2);
+      box-shadow: 0 25px 50px rgba(46,158,79,.15), 0 10px 30px rgba(0,0,0,.3);
+      animation: none;
+      opacity: 1 !important;
+    }
+    .build-media {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .build-card:hover .build-media { transform: translateZ(20px); }
+    .build-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .build-card:hover .build-media img { transform: scale(1.12) translateZ(10px); }
+    .build-body {
+      padding: 22px 22px 26px;
+      position: relative;
+      z-index: 2;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .build-card:hover .build-body { transform: translateZ(30px); }
+    .build-body h3 {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      transition: color .3s ease;
+    }
+    .build-card:hover .build-body h3 { color: var(--green-2); }
+    .build-body p { color: var(--text-muted); font-size: 13.5px; line-height: 1.7; }
+
+    @keyframes cardFloat {
+      0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+      25% { transform: translateY(-6px) rotateX(2deg) rotateY(4deg); }
+      50% { transform: translateY(0px) rotateX(0deg) rotateY(6deg); }
+      75% { transform: translateY(-4px) rotateX(-2deg) rotateY(2deg); }
+      100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+    }
+
+    /* ========== SEO DIAGRAM – 3D OVERLAPPING CARDS ========== */
+    .seo-diagram-wrap {
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 32px;
+      padding: 50px 30px 48px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      position: relative;
+      margin-top: 20px;
+      overflow: hidden;
+      min-height: 380px;
+      perspective: 1200px;
+      gap:10px;
+    }
+    .seo-diagram-wrap::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: 60px; right: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #57C77A, transparent);
+      opacity: 0.5;
+    }
+    .seo-diagram-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(87,199,122,0.03) 0%, transparent 70%);
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .seo-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+      padding: 10px 0;
+      transform-style: preserve-3d;
+    }
+
+    .seo-node {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(87,199,122,0.15);
+      border-radius: 24px;
+      padding: 28px 22px;
+      min-width: 160px;
+      flex: 1 0 auto;
+      max-width: 220px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      position: relative;
+      margin: 0;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(60px) translateZ(-100px) rotateX(15deg) rotateY(-10deg) scale(0.85);
+      pointer-events: none;
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .seo-node.visible {
+      opacity: 1;
+      transform: translateY(0) translateZ(0px) rotateX(0deg) rotateY(0deg) scale(1);
+      pointer-events: auto;
+    }
+    .seo-node:nth-child(1) { z-index: 4; margin-left: 0; }
+    .seo-node:nth-child(3) { z-index: 3; }
+    .seo-node:nth-child(5) { z-index: 2; }
+    .seo-node:nth-child(7) { z-index: 1; margin-right: 0; }
+
+    .seo-node:hover {
+      transform: translateY(-16px) translateZ(40px) rotateX(2deg) rotateY(4deg) scale(1.05) !important;
+      border-color: #57C77A;
+      background: rgba(87,199,122,0.12);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 50px rgba(87,199,122,0.08);
+      z-index: 10;
+    }
+    .seo-node .icon { font-size: 34px; margin-bottom: 8px; display: block; transition: transform 0.5s ease; }
+    .seo-node:hover .icon { transform: scale(1.15) rotate(-4deg) translateZ(20px); }
+    .seo-node .label { font-weight: 700; color: #fff; font-size: 14px; letter-spacing: 0.3px; }
+    .seo-node .sub { color: #8896b0; font-size: 12px; margin-top: 4px; }
+    .seo-node .badge-num {
+      display: inline-block;
+      background: rgba(87,199,122,0.12);
+      border-radius: 40px;
+      padding: 2px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #57C77A;
+      margin-top: 10px;
+      border: 1px solid rgba(87,199,122,0.08);
+      transition: all 0.3s ease;
+    }
+    .seo-node:hover .badge-num {
+      background: #57C77A;
+      color: #0B1B4A;
+      border-color: #57C77A;
+      transform: translateZ(10px);
+    }
+
+    .seo-arrow {
+      color: #57C77A;
+      font-size: 22px;
+      font-weight: 300;
+      opacity: 0.4;
+      flex-shrink: 0;
+      margin: 0;
+      z-index: 5;
+      position: relative;
+      animation: arrowPulse 2s ease-in-out infinite;
+      transform: translateZ(20px);
+    }
+    .seo-arrow:nth-child(2) { animation-delay: 0.2s; }
+    .seo-arrow:nth-child(4) { animation-delay: 0.6s; }
+    .seo-arrow:nth-child(6) { animation-delay: 1.0s; }
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1) translateX(0) translateZ(20px); }
+      50% { opacity: 0.8; transform: scale(1.1) translateX(3px) translateZ(30px); }
+    }
+
+    .seo-footer-note {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      color: #8896b0;
+      font-size: 13px;
+      position: relative;
+      z-index: 2;
+    }
+    .seo-footer-note span { display: flex; align-items: center; gap: 8px; }
+    .seo-footer-note .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #57C77A; display: inline-block;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    .seo-footer-note span:nth-child(2) .dot { animation-delay: 0.6s; }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ========== PROCESS - NEW STYLE WITH ANIMATION ========== */
+    #process {
+      background: linear-gradient(145deg, #0F214F 0%, #0B1B4A 100%);
+      border-top: 1px solid rgba(87,199,122,0.15);
+      border-bottom: 1px solid rgba(87,199,122,0.15);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .process-step-item {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translateY(40px);
+      cursor: default;
+    }
+
+    .process-step-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-step-item:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(87,199,122,0.3);
+      background: rgba(87,199,122,0.05);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .process-step-item .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(87,199,122,0.12);
+      border: 1px solid rgba(87,199,122,0.2);
+      color: #57C77A;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .process-step-item:hover .step-number {
+      background: #57C77A;
+      color: #0B1B4A;
+      border-color: #57C77A;
+      box-shadow: 0 0 30px rgba(87,199,122,0.2);
+      transform: scale(1.05);
+    }
+
+    .process-step-item h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .process-step-item p {
+      color: #b0bedb;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+
+    .process-step-item .step-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #57C77A;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .process-step-item .step-link:hover {
+      gap: 16px;
+      border-bottom-color: #57C77A;
+    }
+
+    .process-step-item .step-link svg {
+      transition: transform 0.3s ease;
+    }
+
+    .process-step-item .step-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* staggered animation delays */
+    .process-step-item:nth-child(1) { transition-delay: 0s; }
+    .process-step-item:nth-child(2) { transition-delay: 0.15s; }
+    .process-step-item:nth-child(3) { transition-delay: 0.3s; }
+
+    @media (max-width: 900px) {
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .process-step-item { padding: 28px 20px 24px; }
+    }
+    @media (max-width: 560px) {
+      .process-steps { grid-template-columns: 1fr; }
+    }
+
+    /* ========== PROOF - CARDS VISIBLE ========== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+    .stat-card {
+      background: var(--navy-soft);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-6px) !important;
+      border-color: var(--green-2);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      color: var(--green-2);
+      font-size: 36px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stat-label { color: var(--text-muted); font-size: 13px; }
+    .marquee-wrap {
+      overflow: hidden;
+      position: relative;
+      padding: 20px 0;
+    }
+    .marquee-wrap::before, .marquee-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+    }
+    .marquee-wrap::before { left: 0; background: linear-gradient(90deg, var(--navy), transparent); }
+    .marquee-wrap::after { right: 0; background: linear-gradient(270deg, var(--navy), transparent); }
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: .5px;
+      white-space: nowrap;
+      opacity: .7;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ========== FAQ - CARDS VISIBLE + IMAGE ========== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .faq-list { display: grid; gap: 14px; }
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 6px 22px;
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--text-navy);
+      font-size: 15px;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .plus {
+      flex: 0 0 24px; height: 24px; width: 24px;
+      border-radius: 50%;
+      background: var(--green-1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform .3s ease;
+    }
+    .faq-item[open] summary .plus { transform: rotate(45deg); }
+    .faq-item p {
+      color: #4c5a75;
+      font-size: 14px;
+      line-height: 1.75;
+      padding-bottom: 20px;
+    }
+
+    .faq-image {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 520px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .faq-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    .faq-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,27,74,0.05) 0%, rgba(11,27,74,0.7) 100%);
+    }
+    .faq-image .faq-image-badge {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 2;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: #fff;
+      max-width: 260px;
+    }
+    .faq-image .faq-image-badge strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      color: var(--green-2);
+      margin-bottom: 4px;
+    }
+    .faq-image .faq-image-badge span {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .build-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      h2.title { font-size: 30px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .faq-image { min-height: 320px; order: -1; }
+    }
+    @media (max-width: 560px) {
+      .build-grid { grid-template-columns: 1fr; }
+      .seo-diagram-wrap { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-bg">
+  <video class="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="background.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="bg-overlay"></div>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#websites">Websites</a>
+    <a href="#seo-build">SEO</a>
+    <a href="#process">Process</a>
+    <a href="#proof">Proof</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- ===== BANNER ===== -->
+<div class="top-banner" id="bannerSlider">
+  <img class="banner-bg" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop" alt="Banner background">
+  <div class="banner-overlay"></div>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="banner-content">
+    <div class="badge">✦ Web Development Studio</div>
+    <h1>Visual ingredients for <span>digital</span> experiences</h1>
+    <p>We craft websites that move, engage, and convert — blending motion design with clean code for brands that want to stand out.</p>
+    <div class="btn-group">
+      <a href="#websites" class="btn-primary">Explore our work →</a>
+      <a href="#process" class="btn-secondary">How we build</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WEBSITES ===== -->
+<section class="section" id="websites" style="background:var(--navy-soft);">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow">What we build</div>
+      <h2 class="title">Every kind of website your <span>business</span> might need</h2>
+      <p class="subtext" style="margin-bottom:0;">Whether you're launching your first brand site or replatforming a store that's outgrown itself, we've built for it before.</p>
+    </div>
+    <div class="build-grid">
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Business website design"></div>
+        <div class="build-body"><h3>Business websites</h3><p>Clean, professional sites that explain what you do and make it easy to get in touch.</p></div>
+      </div>
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop" alt="E-commerce store design"></div>
+        <div class="build-body"><h3>E-commerce stores</h3><p>Secure, scalable online shops with smooth checkout and easy product management.</p></div>
+      </div>
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Landing page design"></div>
+        <div class="build-body"><h3>Landing pages & funnels</h3><p>Focused, fast-loading pages built around one goal — turning clicks into leads.</p></div>
+      </div>
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop" alt="Blog and CMS design"></div>
+        <div class="build-body"><h3>CMS & blogs</h3><p>Content-first sites you can update yourself, without touching a line of code.</p></div>
+      </div>
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800&auto=format&fit=crop" alt="Web portal dashboard design"></div>
+        <div class="build-body"><h3>Portals & dashboards</h3><p>Login-gated tools and dashboards that give your users or team real functionality.</p></div>
+      </div>
+      <div class="build-card">
+        <div class="build-media"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=800&auto=format&fit=crop" alt="Website redesign project"></div>
+        <div class="build-body"><h3>Website redesigns</h3><p>Give an outdated site a modern, faster, better-converting rebuild — same brand, better results.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEO BUILD ===== -->
+<section class="section" id="seo-build">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow">SEO build</div>
+      <h2 class="title">Built to <span>rank</span>, not just to load</h2>
+      <p class="subtext" style="margin-bottom:0;">Search-friendly foundations go in at build time, not patched on afterwards.</p>
+    </div>
+    <div class="seo-diagram-wrap">
+      <div class="seo-flow" id="seoFlow">
+        <div class="seo-node" data-index="0">
+          <span class="icon">🤖</span>
+          <div class="label">Search Engine Robot</div>
+          <div class="sub">crawls your page</div>
+          <span class="badge-num">1</span>
+        </div>
+        <span class="seo-arrow">→</span>
+        <div class="seo-node" data-index="1">
+          <span class="icon">📂</span>
+          <div class="label">Search engine indexes</div>
+          <div class="sub">stores &amp; analyses</div>
+          <span class="badge-num">2</span>
+        </div>
+        <span class="seo-arrow">→</span>
+        <div class="seo-node" data-index="2">
+          <span class="icon">⚙️</span>
+          <div class="label">Algorithm</div>
+          <div class="sub">determines your rank</div>
+          <span class="badge-num">3</span>
+        </div>
+        <span class="seo-arrow">→</span>
+        <div class="seo-node" data-index="3">
+          <span class="icon">📊</span>
+          <div class="label">SERP</div>
+          <div class="sub">displays your page</div>
+          <span class="badge-num">4</span>
+        </div>
+      </div>
+      <div class="seo-footer-note">
+        <span><span class="dot"></span> Publication of Web Pages</span>
+        <span><span class="dot"></span> Crawl → Index → Rank → Display</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS - NEW STYLE ===== -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow">Our process</div>
+      <h2 class="title">From first call to <span>launch day</span></h2>
+      <p class="subtext" style="margin-bottom:0;">A clear three‑step process, so you always know what's happening and why.</p>
+    </div>
+
+    <div class="process-steps" id="processSteps">
+      <div class="process-step-item">
+        <div class="step-number"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>Find Course</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+        <a href="#" class="step-link">
+          San Man →
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="process-step-item">
+        <div class="step-number"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Book Seat</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+        <a href="#" class="step-link">
+          San Man →
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="process-step-item">
+        <div class="step-number"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></div>
+        <h3>Get Certificate</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+        <a href="#" class="step-link">
+          San Man →
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROOF ===== -->
+<section class="section" id="proof">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow">Proof</div>
+      <h2 class="title">Numbers that back it <span>up</span></h2>
+      <p class="subtext" style="margin-bottom:0;">A track record built across industries, not just one niche.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-num" data-count="8">0</span><span class="stat-label">Years of experience</span></div>
+      <div class="stat-card"><span class="stat-num" data-count="500">0</span><span class="stat-label">Happy clients</span></div>
+      <div class="stat-card"><span class="stat-num" data-count="12">0</span><span class="stat-label">Countries served</span></div>
+      <div class="stat-card"><span class="stat-num" data-count="300">0</span><span class="stat-label">Websites launched</span></div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>BRCC</span><span>Carolina</span><span>Dirt Worx</span><span>Hasida</span><span>OEPL</span><span>Patanjali</span><span>Vandelay</span>
+        <span>BRCC</span><span>Carolina</span><span>Dirt Worx</span><span>Hasida</span><span>OEPL</span><span>Patanjali</span><span>Vandelay</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq" style="background:var(--navy-soft);">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="title">Questions we hear <span>often</span></h2>
+      <p class="subtext" style="margin-bottom:0;">If yours isn't here, just ask — we're happy to walk through it on a call.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How long does a website project take? <span class="plus">+</span></summary>
+          <p>Most business websites take 3–5 weeks from kickoff to launch. E-commerce and larger portal builds usually run 6–10 weeks depending on scope.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will I be able to update the site myself? <span class="plus">+</span></summary>
+          <p>Yes. We build on a CMS so you can edit text, images and blog posts without needing a developer for routine changes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is SEO included in the build? <span class="plus">+</span></summary>
+          <p>On-page SEO fundamentals — site speed, clean code, mobile-friendliness and meta setup — are included in every build by default.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you offer support after launch? <span class="plus">+</span></summary>
+          <p>Yes, we offer ongoing maintenance and support plans to handle updates, monitoring and small fixes after your site goes live.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can you redesign my existing site instead of starting fresh? <span class="plus">+</span></summary>
+          <p>Absolutely — we regularly rebuild outdated sites on modern, faster foundations while keeping your existing brand identity intact.</p>
+        </details>
+      </div>
+      <div class="faq-image">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=900&auto=format&fit=crop" alt="Team discussing website project">
+        <div class="faq-image-badge">
+          <strong>Still have questions?</strong>
+          <span>Hop on a quick call and we'll walk you through the whole process, no pressure.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+  if(window.gsap){
+    const intro = gsap.timeline({defaults:{duration:0.75, ease:'power3.out'}});
+    intro.from('.navbar-inner a', {y:-18, opacity:0, stagger:0.08})
+         .from('.top-banner', {y:-20, opacity:0}, '-=0.55');
+  }
+
+  // Process steps animation - appears one by one with stagger
+  const processSteps = document.querySelectorAll('.process-step-item');
+  const processSection = document.querySelector('#process');
+
+  const processObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        processSteps.forEach((step, index) => {
+          setTimeout(() => {
+            step.classList.add('visible');
+            // add GSAP bounce effect
+            if(window.gsap) {
+              gsap.from(step, {
+                duration: 0.7,
+                scale: 0.92,
+                y: 40,
+                opacity: 0,
+                ease: "back.out(1.6)",
+                clearProps: "all"
+              });
+            }
+          }, index * 200);
+        });
+        processObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  processObserver.observe(processSection);
+
+  // If already visible on load
+  if(processSection.getBoundingClientRect().top < window.innerHeight) {
+    processSteps.forEach((step, index) => {
+      setTimeout(() => {
+        step.classList.add('visible');
+        if(window.gsap) {
+          gsap.from(step, {
+            duration: 0.7,
+            scale: 0.92,
+            y: 40,
+            opacity: 0,
+            ease: "back.out(1.6)",
+            clearProps: "all"
+          });
+        }
+      }, index * 200);
+    });
+    processObserver.unobserve(processSection);
+  }
+
+  // SEO 3D cards animation
+  const seoNodes = document.querySelectorAll('.seo-node');
+  const seoSection = document.querySelector('#seo-build');
+  
+  function animateSEOCards() {
+    seoNodes.forEach((node, index) => {
+      setTimeout(() => {
+        node.classList.add('visible');
+        if(window.gsap) {
+          gsap.from(node, {
+            duration: 0.8,
+            scale: 0.8,
+            y: 60,
+            z: -80,
+            rotationX: 20,
+            rotationY: -15,
+            opacity: 0,
+            ease: "back.out(1.7)",
+            clearProps: "all"
+          });
+        }
+      }, index * 300);
+    });
+  }
+
+  const seoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        animateSEOCards();
+        seoObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  seoObserver.observe(seoSection);
+
+  if(seoSection.getBoundingClientRect().top < window.innerHeight) {
+    animateSEOCards();
+    seoObserver.unobserve(seoSection);
+  }
+
+  // stat counter animation
+  const statNums = document.querySelectorAll('.stat-num');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        let current = 0;
+        const duration = 1200;
+        const stepTime = 16;
+        const steps = duration / stepTime;
+        const increment = target / steps;
+        const timer = setInterval(() => {
+          current += increment;
+          if(current >= target){
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.round(current) + '+';
+        }, stepTime);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => countObserver.observe(el));
+</script>
+
+</body>
+</html>

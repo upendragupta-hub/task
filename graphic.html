@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphique — Graphic Design Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf8;
+    --panel:#ffffff;
+    --ink:#12141a;
+    --muted:#666b78;
+    --line:#eae7e1;
+    --accent:#ff5a1f;
+    --accent-deep:#c73f10;
+    --accent-soft:#fff1e8;
+    --shadow: 0 20px 50px rgba(18,20,26,0.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none;}
+  .page{width:min(1180px, calc(100% - 40px));margin:0 auto;}
+
+  /* nav */
+  .navbar{position:sticky;top:0;z-index:40;background:rgba(251,250,248,0.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .navbar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;}
+  .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:0.92rem;color:var(--muted);font-weight:500;transition:color .2s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-weight:600;font-size:0.88rem;transition:transform .2s ease, background .2s ease;}
+  .nav-cta:hover{background:var(--accent);transform:translateY(-2px);}
+
+  /* hero */
+  .hero{padding:88px 0 60px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent-deep);font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;font-weight:500;}
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-deep);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:start;}
+  .hero-title{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(2.4rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;margin-bottom:22px;}
+  .hero-title em{font-style:normal;color:var(--accent);}
+  .lead{max-width:520px;color:var(--muted);font-size:1.03rem;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:14px;margin-bottom:46px;flex-wrap:wrap;}
+  .btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;padding:15px 28px;font-size:0.94rem;transition:transform .2s ease, box-shadow .2s ease;}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 14px 30px rgba(255,90,31,0.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(255,90,31,0.35);}
+  .btn-secondary{border:1px solid var(--line);color:var(--ink);background:var(--panel);}
+  .btn-secondary:hover{transform:translateY(-2px);border-color:var(--accent);}
+
+  /* palette ticker — signature element */
+  .ticker-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin-bottom:0;}
+  .ticker{display:flex;width:max-content;animation:scroll 26s linear infinite;}
+  .ticker:hover{animation-play-state:paused;}
+  .swatch{display:flex;align-items:center;gap:10px;padding:16px 26px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--muted);white-space:nowrap;border-right:1px solid var(--line);}
+  .swatch .chip{width:14px;height:14px;border-radius:4px;flex-shrink:0;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;}
+  .stat-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow);}
+  .stat-card strong{display:block;font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .stat-card span{color:var(--muted);font-size:0.85rem;}
+
+  .hero-panel{background:var(--ink);color:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow);}
+  .hero-panel h3{font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:14px;line-height:1.35;}
+  .hero-panel p{color:rgba(255,255,255,0.66);font-size:0.94rem;margin-bottom:22px;}
+  .preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .preview-swatch{aspect-ratio:1;border-radius:14px;display:flex;align-items:flex-end;padding:10px;position:relative;overflow:hidden;}
+  .preview-swatch span{position:relative;z-index:1;font-size:0.7rem;font-weight:600;color:#fff;line-height:1.3;}
+  .preview-swatch:nth-child(1){background:linear-gradient(160deg,#ff5a1f,#c73f10);}
+  .preview-swatch:nth-child(2){background:linear-gradient(160deg,#2b2f3a,#12141a);}
+  .preview-swatch:nth-child(3){background:linear-gradient(160deg,#ffb088,#ff5a1f);}
+  .preview-swatch:nth-child(4){background:linear-gradient(160deg,#4a4f5c,#20232b);}
+  .preview-swatch:nth-child(5){background:linear-gradient(160deg,#ff8a54,#ff5a1f);}
+  .preview-swatch:nth-child(6){background:linear-gradient(160deg,#12141a,#000);}
+
+  /* sections */
+  .section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-title{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:-0.02em;margin-bottom:16px;line-height:1.15;}
+  .section-title .num{color:var(--accent);}
+  .section-lead{color:var(--muted);font-size:1rem;}
+
+  .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .tool-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+  .tool-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--accent);}
+  .tool-card .idx{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:0.78rem;margin-bottom:16px;display:block;}
+  .tool-card h3{font-family:'Sora',sans-serif;font-size:1.08rem;font-weight:700;margin-bottom:10px;}
+  .tool-card p{color:var(--muted);font-size:0.93rem;}
+
+  .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .service-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px;position:relative;}
+  .service-card h3{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:14px;}
+  .service-card p{color:var(--muted);margin-bottom:22px;}
+  .service-card .arrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--accent-deep);font-size:0.92rem;}
+  .service-card .arrow::after{content:'→';transition:transform .2s ease;}
+  .service-card:hover .arrow::after{transform:translateX(4px);}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .about-copy p{color:var(--muted);margin-bottom:18px;}
+  .about-media{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;}
+  .about-media img{width:100%;height:100%;object-fit:cover;}
+
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .process-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 22px;}
+  .process-card .step-number{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;color:var(--accent);margin-bottom:14px;}
+  .process-card h3{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:8px;}
+  .process-card p{color:var(--muted);font-size:0.9rem;}
+
+  .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .faq-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;}
+  .faq-card h3{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:10px;}
+  .faq-card p{color:var(--muted);font-size:0.93rem;}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .contact-card{background:var(--ink);color:#fff;border-radius:26px;padding:36px;}
+  .contact-card.form-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);}
+  .contact-card h3{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:16px;}
+  .contact-card p{color:rgba(255,255,255,0.7);margin-bottom:10px;font-size:0.94rem;}
+  .contact-card.form-card p{color:var(--muted);}
+  .contact-form{display:grid;gap:14px;margin-top:16px;}
+  .contact-form input,.contact-form textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:14px 16px;font-size:0.94rem;font-family:'Inter',sans-serif;}
+  .contact-form textarea{min-height:120px;resize:vertical;}
+  .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+
+  .footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:0.88rem;text-align:center;}
+
+  @media (max-width:980px){
+    .hero-grid,.tool-grid,.service-grid,.about-grid,.process-grid,.faq-grid,.contact-grid,.stats-grid{grid-template-columns:1fr 1fr;}
+    .tool-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .hero-grid,.tool-grid,.service-grid,.about-grid,.process-grid,.faq-grid,.contact-grid,.stats-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .hero{padding-top:48px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- <div class="navbar">
+  <div class="page navbar-inner">
+    <div class="brand"><span class="dot"></span>Graphique</div>
+    <div class="nav-links">
+      <a href="#toolkit">Toolkit</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </div>
+</div> -->
+
+<main class="page">
+  <section id="home" class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Graphic Design Services</span>
+        <h1 class="hero-title">Design that gives your brand a <em>premium edge.</em></h1>
+        <p class="lead">Launch stronger visual identity, packaging, campaign graphics and print assets — designed for growth, trust, and memorability.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Start a project</a>
+          <a href="#services" class="btn-secondary">Explore services</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><strong>8+</strong><span>Years designing brands</span></div>
+          <div class="stat-card"><strong>120+</strong><span>Projects delivered</span></div>
+          <div class="stat-card"><strong>60%</strong><span>Repeat clients</span></div>
+          <div class="stat-card"><strong>100%</strong><span>On-time delivery</span></div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Design built for brand clarity and impact.</h3>
+        <p>We combine strategy, craft, and digital readiness to create graphics that are beautiful, consistent, and easy to deploy across print and online channels.</p>
+        <div class="preview-grid">
+          <div class="preview-swatch"><span>Brand<br>Identity</span></div>
+          <div class="preview-swatch"><span>Packaging</span></div>
+          <div class="preview-swatch"><span>Campaign<br>Art</span></div>
+          <div class="preview-swatch"><span>Print</span></div>
+          <div class="preview-swatch"><span>Digital</span></div>
+          <div class="preview-swatch"><span>Type</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="swatch"><span class="chip" style="background:#ff5a1f"></span>#FF5A1F Signal Orange</span>
+      <span class="swatch"><span class="chip" style="background:#12141a"></span>#12141A Ink</span>
+      <span class="swatch"><span class="chip" style="background:#c73f10"></span>#C73F10 Deep Ember</span>
+      <span class="swatch"><span class="chip" style="background:#fff1e8"></span>#FFF1E8 Soft Peach</span>
+      <span class="swatch"><span class="chip" style="background:#666b78"></span>#666B78 Muted Grey</span>
+      <span class="swatch"><span class="chip" style="background:#fbfaf8;border:1px solid #eae7e1"></span>#FBFAF8 Paper</span>
+      <span class="swatch"><span class="chip" style="background:#ff5a1f"></span>#FF5A1F Signal Orange</span>
+      <span class="swatch"><span class="chip" style="background:#12141a"></span>#12141A Ink</span>
+      <span class="swatch"><span class="chip" style="background:#c73f10"></span>#C73F10 Deep Ember</span>
+      <span class="swatch"><span class="chip" style="background:#fff1e8"></span>#FFF1E8 Soft Peach</span>
+      <span class="swatch"><span class="chip" style="background:#666b78"></span>#666B78 Muted Grey</span>
+      <span class="swatch"><span class="chip" style="background:#fbfaf8;border:1px solid #eae7e1"></span>#FBFAF8 Paper</span>
+    </div>
+  </div>
+
+  <section id="toolkit" class="section">
+    <div class="section-head">
+      <span class="eyebrow">Our Toolkit</span>
+      <h2 class="section-title">Everything your brand needs for polished visuals.</h2>
+      <p class="section-lead">We work across brand identity, packaging, campaign creative, print collateral and digital assets to ensure every touchpoint looks consistent and premium.</p>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card"><span class="idx">01</span><h3>Brand Identity</h3><p>Logo systems, typography, color palettes, and brand guidelines that anchor your visual identity.</p></article>
+      <article class="tool-card"><span class="idx">02</span><h3>Packaging Design</h3><p>Packaging, labels, and retail-ready artwork created to stand out on shelf and in digital campaigns.</p></article>
+      <article class="tool-card"><span class="idx">03</span><h3>Campaign Graphics</h3><p>Creative assets for ads, social media, and email campaigns that support launches and promotions.</p></article>
+      <article class="tool-card"><span class="idx">04</span><h3>Print Collateral</h3><p>Brochures, presentation decks, stationery, and sales materials with polished layouts.</p></article>
+      <article class="tool-card"><span class="idx">05</span><h3>Digital Visuals</h3><p>Website graphics, hero banners, and template designs for digital marketing and launches.</p></article>
+      <article class="tool-card"><span class="idx">06</span><h3>Illustration</h3><p>Custom icon sets and illustrations that give your brand a distinct visual voice.</p></article>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-head">
+      <span class="eyebrow">Services</span>
+      <h2 class="section-title">Strategic graphic design for every brand stage.</h2>
+      <p class="section-lead">Made for startups, product launches, retail brands, and digital-first companies that want premium visuals without the agency overhead.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card"><h3>Logo & Brand Systems</h3><p>Create a flexible brand system with logos, typography, color, and usage rules for every channel.</p><a href="#contact" class="arrow">Learn more</a></article>
+      <article class="service-card"><h3>Packaging & Label Design</h3><p>Design packaging, labels, and retail-ready artwork that looks premium and tells your product story.</p><a href="#contact" class="arrow">Learn more</a></article>
+      <article class="service-card"><h3>Campaign Creative</h3><p>Craft visuals for social, ads, email and launch campaigns that support measurable marketing goals.</p><a href="#contact" class="arrow">Learn more</a></article>
+      <article class="service-card"><h3>Print & Sales Collateral</h3><p>Brochures, catalogs, pitch decks, and stationery designed with clarity, consistency and polish.</p><a href="#contact" class="arrow">Learn more</a></article>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-head">
+      <span class="eyebrow">About us</span>
+      <h2 class="section-title">A design team focused on results, speed, and clarity.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Design team collaborating">
+      </div>
+      <div class="about-copy">
+        <p>We are a small but experienced creative team that delivers polished graphic design, packaging, and marketing visuals with a practical, business-first mindset.</p>
+        <p>Every project starts with a strong brief, creative direction, and clear delivery milestones. We make sure each design choice supports your brand story and helps you launch with confidence.</p>
+        <a href="#contact" class="btn-primary">Request a proposal</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2 class="section-title">A streamlined design process for every project.</h2>
+    </div>
+    <div class="process-grid">
+      <article class="process-card"><div class="step-number">01</div><h3>Research</h3><p>We review your brand, competitors, product and customer goals.</p></article>
+      <article class="process-card"><div class="step-number">02</div><h3>Concept</h3><p>We create strong visual directions and review the best path forward.</p></article>
+      <article class="process-card"><div class="step-number">03</div><h3>Design</h3><p>We polish the chosen direction into final assets and brand-ready files.</p></article>
+      <article class="process-card"><div class="step-number">04</div><h3>Launch</h3><p>We deliver all final files, templates, and asset guidelines for launch.</p></article>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Common questions about graphic design work.</h2>
+    </div>
+    <div class="faq-grid">
+      <article class="faq-card"><h3>How long does a project take?</h3><p>Most brand identity and packaging projects take 3–5 weeks, depending on scope and review cycles.</p></article>
+      <article class="faq-card"><h3>Do you provide print and digital files?</h3><p>Yes. Every project includes print-ready artwork, digital assets, and editable source files.</p></article>
+      <article class="faq-card"><h3>Can you work with existing guidelines?</h3><p>Absolutely. We can refresh your existing identity or expand your current design system.</p></article>
+      <article class="faq-card"><h3>What should I share before we start?</h3><p>Share your brand positioning, audience, goals, examples you like, and any existing assets.</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">Ready to start your graphic design project?</h2>
+      <p class="section-lead">Share your brief and we'll send a clear plan, timeline, and next steps.</p>
+    </div>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <h3>Get in touch</h3>
+        <p>Reach out to discuss your brand, packaging, campaign, or website graphics.</p>
+        <p><strong style="color:#fff">Email:</strong> hello@graphique.studio</p>
+        <p><strong style="color:#fff">Phone:</strong> +91 98765 43210</p>
+        <p><strong style="color:#fff">Location:</strong> Mumbai, India</p>
+      </article>
+      <article class="contact-card form-card">
+        <h3>Message us</h3>
+        <form class="contact-form">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Your email" required>
+          <input type="text" placeholder="Project type (brand, packaging, campaign)">
+          <textarea placeholder="Tell us about your project"></textarea>
+          <button class="btn-primary" type="submit" style="border:none;cursor:pointer;">Send message</button>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <!-- <footer class="footer">
+    <p>Graphique — graphic design service page.</p>
+  </footer> -->
+</main>
+
+</body>
+</html>

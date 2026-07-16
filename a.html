@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Curved Notch Card</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FAF7F2;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Page wrapper to position decorative elements */
+        .page {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Intro / heading above cards */
+        .intro {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-top: 6px;
+            color: #0b3b1a;
+        }
+
+        .intro .eyebrow {
+            color: #6C8A38;
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .intro h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(20px, 3vw, 32px);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .intro h1 .accent { color: #6C8A38; font-style: italic; }
+
+        /* Decorative corner images (responsive) */
+        .decor {
+            position: absolute;
+            /* reduced desktop width */
+            width: clamp(90px, 12vw, 180px);
+            max-width: 36%;
+            height: auto;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 1;
+        }
+
+        /* bottom-left decorative */
+        .decor-left { left: clamp(-120px, -6vw, -24px); bottom: clamp(-56px, -6vh, -12px); }
+        /* top-right decorative */
+        .decor-right { right: clamp(-120px, -6vw, -24px); top: clamp(-64px, -7vh, -18px); transform: none; }
+
+        /* 3 Cards ka layout */
+        .cards-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 470 / 340;
+            overflow: hidden;
+        }
+
+        .card svg {
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            display: block;
+        }
+
+        .content {
+            position: absolute;
+            left: 10%; top: 18%;
+            width: 80%; /* Content width adjust ki gayi */
+            z-index: 3;
+        }
+
+        .content h2 {
+            font-size: clamp(22px, 2.5vw, 20px);
+            font-family: Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .content hr {
+            border: none;
+            height: 1px;
+            background: #ddd;
+            margin-bottom: 12px;
+        }
+
+        .content p {
+            line-height: 1.6;
+            color: #555;
+            font-size: clamp(13px, 1.8vw, 15px);
+            margin-bottom: 15px;
+        }
+
+        /* IMAGE RESPONSIVE */
+        .content img {
+            display: block;
+            width: 100%; /* Div ki puri width cover karega */
+            max-width: 100%;
+            height: auto;
+            max-height: 60px;
+            object-fit: contain;
+            margin: 0 auto; /* center if smaller than container */
+        }
+
+        /* Image positioned to touch both bottom corners */
+        .card-image {
+            position: absolute;
+    left: 10px;
+    right: 0;
+    bottom: 11px;
+    width: 95%;
+    height: auto;
+    max-height: 90px;
+    object-fit: cover;
+    z-index: 2;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .cards-wrap { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+            .card { aspect-ratio: 16/11; }
+            .content { left: 8%; top: 14%; width: 84%; }
+            .card-image { max-height: 80px; }
+            .decor { width: clamp(90px, 16vw, 160px); }
+            .decor-right { right: clamp(-48px, -3vw, -12px); top: clamp(-36px, -4vh, -12px); }
+            .decor-left { left: clamp(-48px, -3vw, -12px); bottom: clamp(-28px, -3vh, -8px); }
+        }
+
+        /* Mobile slider: transform grid into horizontal scroll with snap */
+        @media (max-width: 720px) {
+            body { padding: 12px; }
+            .cards-wrap {
+                display: flex;
+                gap: 16px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 8px;
+            }
+            .cards-wrap::-webkit-scrollbar { display: none; }
+            .card {
+                flex: 0 0 86%;
+                min-width: 86%;
+                scroll-snap-align: center;
+                aspect-ratio: auto;
+                margin-inline: 6px;
+            }
+            .card:not(:last-child)::after { display: none; }
+            .decor { display: none; }
+            .content { left: 7%; top: 12%; width: 86%; }
+        }
+
+        /* slider arrow buttons (mobile only) */
+        .slider-btn { display:none; position:fixed; top:50%; transform:translateY(-50%); z-index:40; width:36px; height:36px; background:#fff; border:2px solid #d6aa3b; border-radius:6px; align-items:center;justify-content:center; }
+        .slider-btn svg{width:16px;height:16px;fill:#d6aa3b}
+        @media (max-width:720px){ .slider-btn{display:flex} .slider-prev{left:12px} .slider-next{right:12px} }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .cards-wrap { gap: 16px; }
+            .card { aspect-ratio: 14/13; }
+            .content { left: 6%; top: 10%; width: 88%; }
+            .content h2 { font-size: clamp(14px, 4.5vw, 18px); }
+            .content p { font-size: clamp(12px, 3.5vw, 14px); }
+            .card-image { max-height: 70px; }
+            .decor { width: clamp(90px, 32vw, 160px); }
+            .decor-right { right: -10px; top: -6px; }
+            .decor-left { left: -10px; bottom: -10px; }
+        }
+
+        .number {
+            position: absolute;
+    right: 0%;
+    top: 0%;
+    width: 50px;
+    height: 50px;
+    background: #6C8A38;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: bold;
+    z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+        <div class="intro">
+            <div class="eyebrow">How It Works</div>
+            <h1>The Ayurvedic Approach <span class="accent">to Wellness</span></h1>
+        </div>
+        <div class="cards-wrap">
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="number">01</div>
+            <svg viewBox="0 0 420 240" preserveAspectRatio="none">
+                <path d="M30 10 Q10 10 10 30 V220 Q10 230 20 230 H400 Q410 230 410 220 V105 Q410 55 400 55 H370 Q358 55 353 45 C348 30 345 15 320 10 H100 Z" fill="#fff" stroke="#D9C889" stroke-width="1"/>
+            </svg>
+            <div class="content">
+                <h2>Treat the Root, Not the Symptom</h2>
+                <hr>
+                <p>Instead of silencing a single symptom, Ayurveda looks for the underlying imbalance.</p>
+            </div>
+            <img class="card-image" src="https://uploads.onecompiler.io/44afp9fef/1783944436053/Vector%20(20).png" alt="Icon">
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="number">02</div>
+            <svg viewBox="0 0 420 240" preserveAspectRatio="none">
+                <path d="M30 10 Q10 10 10 30 V220 Q10 230 20 230 H400 Q410 230 410 220 V105 Q410 55 400 55 H370 Q358 55 353 45 C348 30 345 15 320 10 H100 Z" fill="#fff" stroke="#D9C889" stroke-width="1"/>
+            </svg>
+            <div class="content">
+                <h2>Treat the Root, Not the Symptom</h2>
+                <hr>
+                <p>Instead of silencing a single symptom, Ayurveda looks for the underlying imbalance.</p>
+            </div>
+            <img class="card-image" src="https://uploads.onecompiler.io/44afp9fef/1783944436053/Vector%20(20).png" alt="Icon">
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="number">03</div>
+            <svg viewBox="0 0 420 240" preserveAspectRatio="none">
+                <path d="M30 10 Q10 10 10 30 V220 Q10 230 20 230 H400 Q410 230 410 220 V105 Q410 55 400 55 H370 Q358 55 353 45 C348 30 345 15 320 10 H100 Z" fill="#fff" stroke="#D9C889" stroke-width="1"/>
+            </svg>
+            <div class="content">
+                <h2>Treat the Root, Not the Symptom</h2>
+                <hr>
+                <p>Instead of silencing a single symptom, Ayurveda looks for the underlying imbalance.</p>
+            </div>
+            <img class="card-image" src="https://uploads.onecompiler.io/44afp9fef/1783944436053/Vector%20(20).png" alt="Icon">
+        
+        </div>
+        </div>
+
+        <!-- decorative corner images -->
+        <img class="decor decor-left" src="https://uploads.onecompiler.io/44afp9fef/1783944477071/vintage-retro-mortar-pestle-leaf-600nw-2446754577-removebg-preview%201%20(1).png" alt="decor-left">
+        <img class="decor decor-right" src="https://uploads.onecompiler.io/44afp9fef/1783944461104/image%201457%20(1).png" alt="decor-right">
+    
+        <!-- mobile slider controls -->
+        <button class="slider-btn slider-prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg>
+        </button>
+        <button class="slider-btn slider-next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"></path></svg>
+        </button>
+    </div>
+
+</body>
+<script>
+    (function(){
+        const container = document.querySelector('.cards-wrap');
+        const prev = document.querySelector('.slider-prev');
+        const next = document.querySelector('.slider-next');
+        if(!container || !prev || !next) return;
+
+        function getGap(){
+            const style = window.getComputedStyle(container);
+            const gap = parseFloat(style.getPropertyValue('gap')) || 16;
+            return gap;
+        }
+
+        function scrollByCard(direction){
+            const firstCard = container.querySelector('.card');
+            if(!firstCard) return;
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const gap = getGap();
+            const offset = direction === 'next' ? (cardWidth + gap) : -(cardWidth + gap);
+            container.scrollBy({ left: offset, behavior: 'smooth' });
+        }
+
+        prev.addEventListener('click', ()=> scrollByCard('prev'));
+        next.addEventListener('click', ()=> scrollByCard('next'));
+
+        // Optional: hide buttons when not needed
+        function updateButtons(){
+            const maxScroll = container.scrollWidth - container.clientWidth - 1;
+            prev.style.opacity = container.scrollLeft > 5 ? '1' : '0.35';
+            next.style.opacity = container.scrollLeft < maxScroll ? '1' : '0.35';
+        }
+        container.addEventListener('scroll', updateButtons);
+        window.addEventListener('resize', updateButtons);
+        updateButtons();
+    })();
+</script>
+</html>

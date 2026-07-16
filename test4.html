@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panchakarma · Ayurvedic detox</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f8f3ec 0%, #efe8df 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 1.5rem;
+        }
+
+        /* card – clean, warm, with subtle texture */
+        .panchakarma-card {
+            max-width: 780px;
+            width: 100%;
+            background: #fcf9f5;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 245, 235, 0.3) 0%, transparent 50%);
+            border-radius: 3.5rem 3.5rem 3rem 3rem;
+            box-shadow: 0 25px 45px -12px rgba(90, 60, 40, 0.25),
+                        0 8px 18px rgba(0,0,0,0.03),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            padding: 2.8rem 3rem 3.2rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(235, 215, 195, 0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        /* heading with decorative leaf icon */
+        .title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .title-wrap i {
+            font-size: 2.2rem;
+            color: #7f6b5a;
+            opacity: 0.7;
+            transform: rotate(10deg);
+            filter: drop-shadow(0 2px 4px rgba(110, 80, 60, 0.1));
+        }
+
+        h1 {
+            font-size: 2.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #3e2e24;
+            margin: 0;
+            line-height: 1.1;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(255, 215, 190, 0.2);
+        }
+
+        /* description text – elegant & legible */
+        .description {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #4f3f34;
+            margin: 1.2rem 0 2.2rem 0;
+            padding-right: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            background: rgba(245, 235, 225, 0.3);
+            padding: 1.2rem 1.8rem;
+            border-radius: 3rem 1rem 3rem 1rem;
+            border-left: 4px solid #cfb8a6;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 1px 4px rgba(255, 235, 215, 0.6);
+        }
+
+        .description i {
+            color: #a9846c;
+            margin-right: 0.3rem;
+        }
+
+        /* CTA row – button + subtle ornament */
+        .explore-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-explore {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: #3e2e24;
+            padding: 0.9rem 2.6rem 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #fcf6f0;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            box-shadow: 0 8px 18px -6px rgba(60, 40, 30, 0.3), 0 2px 0 0 #6b5544 inset;
+            transition: 0.2s ease;
+            border: 1px solid rgba(220, 190, 170, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-explore i {
+            font-size: 1.5rem;
+            transition: transform 0.2s ease;
+            color: #e3cfbd;
+        }
+
+        .btn-explore:hover {
+            background: #2f221a;
+            transform: scale(1.01) translateY(-2px);
+            box-shadow: 0 16px 28px -10px rgba(50, 35, 25, 0.4);
+            border-color: #b2967e;
+        }
+
+        .btn-explore:hover i {
+            transform: translateX(6px) scale(1.05);
+            color: #f5e3d4;
+        }
+
+        .btn-explore:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 12px -4px rgba(40, 25, 15, 0.3);
+        }
+
+        /* small ornamental badge – “classical” vibe */
+        .ayurveda-tag {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(205, 180, 160, 0.15);
+            padding: 0.5rem 1.5rem 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(190, 160, 140, 0.2);
+            backdrop-filter: blur(4px);
+            font-size: 1rem;
+            color: #5b473a;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .ayurveda-tag i {
+            color: #9a7b66;
+            font-size: 1.2rem;
+        }
+
+        /* subtle dosha-inspired accent line */
+        .dosha-line {
+            margin-top: 2.5rem;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, #dac1ae, #c6ab94, #b49178, #c6ab94, #dac1ae);
+            border-radius: 10px;
+            opacity: 0.2;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .panchakarma-card {
+                padding: 2rem 1.5rem 2.2rem;
+                border-radius: 2.5rem;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .description {
+                font-size: 1.1rem;
+                padding: 1rem 1.2rem;
+                margin: 1rem 0 1.8rem;
+            }
+
+            .explore-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-explore {
+                width: 100%;
+                justify-content: center;
+                padding: 0.85rem 1.8rem;
+                font-size: 1.3rem;
+            }
+
+            .ayurveda-tag {
+                font-size: 0.95rem;
+                padding: 0.4rem 1.2rem;
+            }
+
+            .title-wrap i {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .description {
+                font-size: 1rem;
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        /* optional extra – smooth hover on card */
+        .panchakarma-card:hover {
+            box-shadow: 0 32px 60px -16px rgba(70, 45, 30, 0.25), 0 8px 20px rgba(0,0,0,0.02);
+            border-color: rgba(200, 170, 150, 0.3);
+        }
+
+        /* decorative quote mark (purely visual) */
+        .quote-ornament {
+            font-size: 2.8rem;
+            line-height: 0.6;
+            color: #dcc5b3;
+            opacity: 0.2;
+            font-family: 'Georgia', serif;
+            margin-right: 0.2rem;
+            vertical-align: middle;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="panchakarma-card">
+
+        <!-- header: Panchakarma + leaf icon -->
+        <div class="title-wrap">
+            <i class="fas fa-leaf" style="transform: rotate(-8deg);"></i>
+            <h1>Panchakarma</h1>
+            <span style="margin-left: auto; font-size: 1.8rem; opacity: 0.2; font-weight: 100; letter-spacing: 4px; color: #8a7362;">⏤</span>
+        </div>
+
+        <!-- description with classical detox wording -->
+        <div class="description">
+            <span class="quote-ornament">“</span> Classical Ayurvedic detox and rejuvenation, traditionally used to clear toxins and restore the balance of the doshas. 
+            <i class="fas fa-spa" style="margin-left: 0.5rem; opacity: 0.7;"></i>
+        </div>
+
+        <!-- CTA + secondary badge -->
+        <div class="explore-row">
+            <a href="#" class="btn-explore">
+                Explore Panchakarma <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <span class="ayurveda-tag">
+                <i class="fas fa-circle" style="font-size: 0.5rem; opacity: 0.6;"></i> 
+                <i class="fas fa-seedling"></i> 
+                <span>śuddhi · rasāyana</span>
+                <i class="fas fa-circle" style="font-size: 0.5rem; opacity: 0.6;"></i>
+            </span>
+        </div>
+
+        <!-- subtle dosha-inspired line (Vata/Pitta/Kapha) -->
+        <div class="dosha-line"></div>
+
+        <!-- tiny footprint: tradition -->
+        <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; opacity: 0.4; font-size: 0.75rem; letter-spacing: 0.5px; color: #4d3d32; gap: 0.6rem; align-items: center; border-top: 1px solid rgba(200, 175, 155, 0.15); padding-top: 1rem;">
+            <i class="fas fa-om" style="font-size: 1rem;"></i>
+            <span>cikitsā · pāñcakarma</span>
+            <i class="fas fa-sun" style="font-size: 0.9rem;"></i>
+        </div>
+    </div>
+
+</body>
+</html>
